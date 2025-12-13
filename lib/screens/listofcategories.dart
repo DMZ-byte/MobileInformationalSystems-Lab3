@@ -24,9 +24,7 @@ void main() async {
 
 }
 
-/* ===========================
-   ROOT APP (GLOBAL STATE)
-   =========================== */
+
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -127,9 +125,7 @@ class _MyAppState extends State<MyApp> {
   }
 }
 
-/* ===========================
-   HOME SCREEN
-   =========================== */
+
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
