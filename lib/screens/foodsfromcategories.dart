@@ -5,14 +5,25 @@ import '../widgets/recipe_grid.dart';
 
 class FoodsFromCategories extends StatefulWidget {
   final String category;
+  final void Function(Recipe) onToggleFavorite;
+  final bool Function(Recipe) isFavorite;
+  final void Function(List<Recipe>) onRecipesLoaded;
 
-  const FoodsFromCategories({super.key, required this.category});
+  const FoodsFromCategories({
+    super.key,
+    required this.category,
+    required this.onToggleFavorite,
+    required this.isFavorite,
+    required this.onRecipesLoaded,
+  });
 
   @override
   State<FoodsFromCategories> createState() => _FoodsFromCategoriesState();
 }
 
 class _FoodsFromCategoriesState extends State<FoodsFromCategories> {
+
+
   final ApiService api = ApiService();
   late Future<List<Recipe>> recipeFuture;
   List<Recipe> _allRecipes = [];
@@ -24,8 +35,10 @@ class _FoodsFromCategoriesState extends State<FoodsFromCategories> {
     recipeFuture = api.filterCategoryMeals(widget.category).then((recipes) {
       _allRecipes = recipes;
       _filteredRecipes = recipes;
+      widget.onRecipesLoaded(recipes);
       return recipes;
     });
+
 
     _searchController.addListener(_filterRecipes);
   }
@@ -49,6 +62,7 @@ class _FoodsFromCategoriesState extends State<FoodsFromCategories> {
       }
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -105,6 +119,8 @@ class _FoodsFromCategoriesState extends State<FoodsFromCategories> {
 
           return RecipeGrid(
             recipes: recipes,
+            onToggleFavorite: widget.onToggleFavorite,
+            isFavorite: widget.isFavorite,
             onTap: (recipe) {
               Navigator.pushNamed(
                 context,

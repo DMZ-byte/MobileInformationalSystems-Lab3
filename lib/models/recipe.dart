@@ -8,7 +8,7 @@ class Recipe{
   String img;
   String? ytlink;
   List<String>? ingredients;
-
+  bool favorite = false;
   Recipe({
     required this.id,
     required this.name,
@@ -17,7 +17,7 @@ class Recipe{
     required this.ytlink,
     required this.ingredients,
     required this.category,
-
+    required this.favorite,
 
   });
   static List<String> extractIngredients(Map<String, dynamic> json) {
@@ -49,10 +49,10 @@ class Recipe{
         ingredients = extractIngredients(data),
         ytlink = data['strYoutube'] ?? "";
 
-
   Recipe.frommJson(Map<String, dynamic> data):
         id = int.parse(data['idMeal']),
         name = data['strMeal'] as String,
         img = data['strMealThumb'] as String;
+
 
 }
